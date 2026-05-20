@@ -1,0 +1,34 @@
+﻿<h2 class="booking-modal__title">Omboka tid</h2>
+
+<form id="rescheduleBookingForm" class="booking-form">
+    <label for="bookingReferenceReschedule">Bokningsnummer</label>
+    <input type="text" id="bookingReferenceReschedule" placeholder="Exempel: TC-123ABC" required />
+
+    <p><strong>Välj nytt datum</strong></p>
+
+    <div class="booking-calendar">
+        <div class="calendar-header">
+            <button type="button" id="prevMonthReschedule">←</button>
+            <h3 id="calendarMonthReschedule"></h3>
+            <button type="button" id="nextMonthReschedule">→</button>
+        </div>
+
+        <div class="calendar-weekdays">
+            <div class="calendar-weekday">Mån</div>
+            <div class="calendar-weekday">Tis</div>
+            <div class="calendar-weekday">Ons</div>
+            <div class="calendar-weekday">Tor</div>
+            <div class="calendar-weekday">Fre</div>
+            <div class="calendar-weekday">Lör</div>
+            <div class="calendar-weekday">Sön</div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGridReschedule"></div>
+    </div>
+
+    <input type="hidden" id="bookingNewDate" />
+
+    <div id="rescheduleResult" style="display: none;"></div>
+
+    <button type="submit">Omboka</button>
+</form>

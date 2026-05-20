@@ -1,0 +1,37 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+
+@{        <!-- Hämtar innehåll från Umbraco -->
+    var content = Model.Content;
+    var heading = content.Value<string>("heading");
+    var text = content.Value<string>("text");
+    var image = content.Value<MediaWithCrops>("image");
+}
+
+@if (!string.IsNullOrWhiteSpace(heading) || !string.IsNullOrWhiteSpace(text) || image != null)
+{
+    <div class="image-text-row">
+        <div class="image-text-row__content">
+            @if (!string.IsNullOrWhiteSpace(heading))
+            {
+                <h3 class="image-text-row__heading">@heading</h3>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(text))
+            {
+                <p class="image-text-row__text">@text</p>
+            }
+        </div>
+
+        @if (image != null)
+        {
+            <div class="image-text-row__media">
+                <img class="image-text-row__image"
+                     src="@image.MediaUrl()"
+                     alt="@(string.IsNullOrWhiteSpace(heading) ? "Bild" : heading)" />
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,31 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+@using Umbraco.Cms.Core.Models
+
+@{           <!-- Hämtar innehåll från Umbraco -->
+    var content = Model.Content;
+
+    var heading = content.Value<string>("heading");
+    var image = content.Value<MediaWithCrops>("image");
+}
+
+<section class="block-intro">
+
+    @if (image != null)
+    {
+        <div class="block-intro__image-wrapper">
+
+            <img class="block-intro__img"
+                 src="@image.Url()"
+                 alt="@(string.IsNullOrWhiteSpace(heading) ? "Bild" : heading)" />
+
+            @if (!string.IsNullOrWhiteSpace(heading))
+            {
+                <div class="block-intro__content">
+                    <h1 class="block-intro__title">@heading</h1>
+                </div>
+            }
+
+        </div>
+    }
+
+</section>

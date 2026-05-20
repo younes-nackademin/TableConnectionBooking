@@ -1,0 +1,58 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+    
+
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+
+     @* Stylesheets: *@
+ <link rel="stylesheet" href="~/css/blockImageHeading.css" />
+ <link rel="stylesheet" href="~/css/blockImageText.css" />
+ <link rel="stylesheet" href="~/css/blockIntro.css" />
+ <link rel="stylesheet" href="~/css/bookingSection.css" />
+
+ <link rel="stylesheet" href="~/css/bookingCalendar.css" />
+
+ <link rel="stylesheet" href="~/css/siteHeader.css" />
+ <link rel="stylesheet" href="~/css/siteFooter.css" />
+
+
+ @* Title: *@
+
+@{
+    var title = Model.Name;
+}
+
+<title>@title</title>
+
+<meta name="description" content="Table Connection bokningssystem för möten och konferenser i Stockholm." />
+
+</head>
+
+
+
+<body>
+
+@await Html.PartialAsync("Partials/Shared/siteHeader")
+
+    <main class="main">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+          
+    <script src="/scripts/bookingCalendar.js"></script>
+    <script src="/scripts/bookingSection.js"></script>
+
+
+
+@await Html.PartialAsync("Partials/Shared/siteFooter")
+
+</body>
+
+
+</html>

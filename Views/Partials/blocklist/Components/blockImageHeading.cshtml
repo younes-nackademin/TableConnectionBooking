@@ -1,0 +1,33 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+
+@{         <!-- Hämtar innehåll från Umbraco -->
+    var content = Model.Content;
+    var heading = content.Value<string>("heading");
+    var image = content.Value<MediaWithCrops>("image");
+}
+
+@if (!string.IsNullOrWhiteSpace(heading) || image != null)
+{
+    <section class="image-heading-section">
+        <div class="image-heading-section__inner">
+
+            <!-- RUBRIK FÖRST -->
+            @if (!string.IsNullOrWhiteSpace(heading))
+            {
+                <h2 class="image-heading-section__title">@heading</h2>
+            }
+
+            <!-- SEDAN BILD -->
+            @if (image != null)
+            {
+                <img class="image-heading-section__image"
+                     src="@image.MediaUrl()"
+                     alt="@(string.IsNullOrWhiteSpace(heading) ? "Bild" : heading)" />
+            }
+
+        </div>
+    </section>
+}

@@ -1,0 +1,57 @@
+﻿<section id="booking-section" class="booking-section">
+    <div class="booking-section__inner">
+        <h2 class="booking-section__heading">Vi finns i Stockholm</h2>
+        <h3 class="booking-section__subheading">Boka tid</h3>
+
+        <div class="booking-section__grid">
+            <button type="button" class="booking-box" data-type="boka">
+                Boka tid
+            </button>
+
+            <button type="button" class="booking-box booking-box--middle" data-type="avboka">
+                Avboka tid
+            </button>
+
+            <button type="button" class="booking-box" data-type="omboka">
+                Omboka tid
+            </button>
+        </div>
+    </div>
+</section>
+
+<div id="bookingModal" class="booking-modal">
+    <div class="booking-modal__overlay"></div>
+
+    <div class="booking-modal__content">
+        <span class="booking-modal__close">&times;</span>
+
+        <div id="form-book" class="booking-form-wrapper">
+            @await Html.PartialAsync("Partials/blocklist/Components/Booking/_BookingForm")
+        </div>
+
+        <div id="form-cancel" class="booking-form-wrapper" style="display:none;">
+            @await Html.PartialAsync("Partials/blocklist/Components/Booking/_CancelBookingForm")
+        </div>
+
+        <div id="form-reschedule" class="booking-form-wrapper" style="display:none;">
+            @await Html.PartialAsync("Partials/blocklist/Components/Booking/_RescheduleBookingForm")
+        </div>
+    </div>
+</div>
+
+<div id="myBookingsModal" class="booking-modal">
+    <div class="booking-modal__overlay"></div>
+
+    <div class="booking-modal__content">
+        <span class="booking-modal__close" id="closeMyBookingsModal">&times;</span>
+
+        <h2 class="booking-modal__title">Mina bokningar</h2>
+
+        <form class="booking-form" id="myBookingsForm">
+            <input type="text" id="myBookingCode" placeholder="Skriv din bokningskod" required />
+            <button type="submit">Visa bokning</button>
+        </form>
+
+        <div id="myBookingsResult" class="booking-form-wrapper"></div>
+    </div>
+</div>

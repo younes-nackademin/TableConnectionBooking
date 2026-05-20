@@ -1,0 +1,19 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<BlockListItem>
+
+@{           <!-- Hämtar innehåll från Umbraco -->
+    var content = Model.Content;
+    var items = content.Value<BlockListModel>("items");
+}
+
+@if (items != null && items.Any())
+{
+    <section class="block-image-text-section">
+        <div class="block-image-text-section__inner">
+            @foreach (var item in items)
+            {
+                @await Html.PartialAsync($"~/Views/Partials/blocklist/Components/{item.Content.ContentType.Alias}.cshtml", item)
+            }
+        </div>
+    </section>
+}

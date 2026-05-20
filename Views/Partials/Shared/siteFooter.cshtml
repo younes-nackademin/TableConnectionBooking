@@ -1,0 +1,22 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using Umbraco.Extensions
+
+@{
+    var siteSettings = Umbraco.ContentAtRoot()
+        .FirstOrDefault()
+        ?.ChildrenOfType("siteSettings")
+        ?.FirstOrDefault();
+
+    var copyrightText = siteSettings?.Value<string>("copyrightText");
+
+    if (!string.IsNullOrWhiteSpace(copyrightText))
+    {
+        copyrightText = copyrightText.Replace("{YEAR}", DateTime.Now.Year.ToString());
+    }
+}
+
+<footer class="footer">
+    <div class="footer__copyright">
+        @copyrightText
+    </div>
+</footer>

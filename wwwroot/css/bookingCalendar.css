@@ -1,0 +1,103 @@
+﻿/* =========================
+   CALENDAR DAYS/bookingCalendar.js
+========================= */
+.calendar-day,
+.calendar-empty {
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.calendar-day {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calendar-day--disabled {
+    background: transparent;
+    color: #999999;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.calendar-day--booked {
+    background: #ff5f7a;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+.calendar-day--available {
+    background: #32c766;
+    color: #ffffff;
+}
+
+    .calendar-day--available:hover {
+        transform: scale(1.04);
+    }
+
+
+.calendar-day--selected {
+    outline: 3px solid #111111;
+}
+
+
+
+
+/* =========================
+   _BokingForm  och _RescheduleBookingForm
+========================= */
+
+
+.booking-calendar {
+    margin: 6px 0 14px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+    .calendar-header h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .calendar-header button {
+        width: 42px;
+        height: 42px;
+        background: #111111;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 6px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #555555;
+}
+

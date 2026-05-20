@@ -1,0 +1,35 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using Umbraco.Extensions
+
+@{
+    var siteSettings = Umbraco.ContentAtRoot()
+        .FirstOrDefault()
+        ?.ChildrenOfType("siteSettings")
+        ?.FirstOrDefault();
+
+    var headerLogo = siteSettings?.Value<string>("headerLogo");
+    var ctaBokaTid = siteSettings?.Value<string>("ctaBokaTid");
+}
+
+<header class="site-header">
+    <div class="site-header__inner">
+
+        <a href="/" class="site-header__logo">
+            @(string.IsNullOrWhiteSpace(headerLogo) ? "Table Connection" : headerLogo)
+        </a>
+
+        <nav class="site-header__nav" aria-label="Huvudnavigering">
+            
+            <a href="#" class="site-header__link" id="scrollToBooking">
+                @(string.IsNullOrWhiteSpace(ctaBokaTid) ? "Boka tid" : ctaBokaTid)
+            </a>
+
+            
+            <a href="#" class="site-header__link" id="openMyBookings">
+                Mina bokningar
+            </a>
+
+        </nav>
+
+    </div>
+</header>

@@ -1,0 +1,38 @@
+﻿<h2 class="booking-modal__title">Boka dag</h2>
+
+<form id="bookingForm" class="booking-form">
+    <input type="text" id="bookingName" placeholder="Ditt namn" required />
+    <input type="email" id="bookingEmail" placeholder="Din e-post" required />
+
+    <div class="booking-calendar">
+        <div class="calendar-header">
+            <button type="button" id="prevMonth">←</button>
+            <h3 id="calendarMonth"></h3>
+            <button type="button" id="nextMonth">→</button>
+        </div>
+
+        <div class="calendar-weekdays">
+            <div class="calendar-weekday">Mån</div>
+            <div class="calendar-weekday">Tis</div>
+            <div class="calendar-weekday">Ons</div>
+            <div class="calendar-weekday">Tor</div>
+            <div class="calendar-weekday">Fre</div>
+            <div class="calendar-weekday">Lör</div>
+            <div class="calendar-weekday">Sön</div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <input type="hidden" id="bookingDate" />
+
+    <button type="submit" id="confirmBookingBtn">
+        Bekräfta bokning
+    </button>
+</form>
+
+<div id="bookingResult" style="display:none;">
+    <p>Din bokning är sparad.</p>
+    <p>Din bokningskod är:</p>
+    <strong id="bookingCode"></strong>
+</div>
